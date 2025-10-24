@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { FlatList, View, StyleSheet, StyleProp, TextStyle } from 'react-native';
+import { FlatList, View, StyleSheet, StyleProp, TextStyle, ViewStyle } from 'react-native';
 import PlayerCard from './PlayerCard';
 import CheckIcon from '@/assets/icons/CheckIcon';
 import HostIcon from '@/assets/icons/HostIcon';
@@ -11,19 +11,20 @@ import { colors } from '@/constants/colors';
 import Checkbox from './Checkbox';
 
 const style = StyleSheet.create({
+  playersListContainer: {
+    width: '100%',
+  },
+
   currentUserContainer: {
     paddingHorizontal: 19,
-    width: '100%',
     height: 60,
   },
 
-  playerListContainer: {
-    width: '100%',
+  otherPlayersListContainer: {
     flex: 1,
   },
 
-  playerList: {
-    width: '100%',
+  otherPlayersList: {
     paddingHorizontal: 20,
   },
 
@@ -32,23 +33,33 @@ const style = StyleSheet.create({
   },
 
   playerCard: {
-    borderBottomColor: colors.black,
     borderBottomWidth: 3,
   },
 });
 
-interface PlayerListProps {
+interface PlayersListProps {
   lobby: ILobby;
   currentUser: IUser;
   isGameStarted: boolean;
   onPlayerChosen?: (id: string) => void;
   chosenPlayerId?: string;
+  playersListContainerStyle?: StyleProp<ViewStyle>;
   nicknameTextStyle?: StyleProp<TextStyle>;
+  color?: string;
 }
 
-const PlayerList: FC<PlayerListProps> = ({ lobby, currentUser, isGameStarted, onPlayerChosen, chosenPlayerId, nicknameTextStyle }) => {
+const PlayersList: FC<PlayersListProps> = ({
+  lobby,
+  currentUser,
+  isGameStarted,
+  onPlayerChosen,
+  chosenPlayerId,
+  playersListContainerStyle,
+  nicknameTextStyle,
+  color = colors.black,
+}) => {
   return (
-    <>
+    <View style={[style.playersListContainer, playersListContainerStyle]}>
       <View style={style.currentUserContainer}>
         {currentUser && (
           <PlayerCard
@@ -59,19 +70,20 @@ const PlayerList: FC<PlayerListProps> = ({ lobby, currentUser, isGameStarted, on
             }
             nickname={currentUser.nickname}
             playerCardStyle={style.playerCard}
-            nicknameTextStyle = {nicknameTextStyle}
+            nicknameTextStyle={nicknameTextStyle}
+            color={color}
           />
         )}
       </View>
 
-      <View style={style.playerListContainer}>
+      <View style={style.otherPlayersListContainer}>
         {lobby && (
           <FlatList
             data={lobby.players.filter(
               (player): player is IUser => isUserObject(player) && player._id !== currentUser._id
             )}
             keyExtractor={(item) => item._id}
-            contentContainerStyle={style.playerList}
+            contentContainerStyle={style.otherPlayersList}
             renderItem={({ item }) => (
               <PlayerCard
                 leftElement={
@@ -81,6 +93,7 @@ const PlayerList: FC<PlayerListProps> = ({ lobby, currentUser, isGameStarted, on
                       isChecked={item._id === chosenPlayerId}
                       checkboxId={item._id}
                       onCheckboxChange={onPlayerChosen}
+                      color={color}
                     />
                   )
                 }
@@ -89,13 +102,14 @@ const PlayerList: FC<PlayerListProps> = ({ lobby, currentUser, isGameStarted, on
                   !isGameStarted && (item.isHost ? <HostIcon /> : item.isReady ? <CheckIcon /> : <CrossIcon />)
                 }
                 nickname={item.nickname}
+                color={color}
               />
             )}
           />
         )}
       </View>
-    </>
+    </View>
   );
 };
 
-export default PlayerList;
+export default PlayersList;

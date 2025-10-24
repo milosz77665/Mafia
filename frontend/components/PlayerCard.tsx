@@ -36,7 +36,6 @@ const style = StyleSheet.create({
 
   nicknameText: {
     fontSize: 14,
-    color: colors.black,
   },
 
   elementContainer: {
@@ -58,6 +57,7 @@ interface PlayerCardProps {
   rightElement?: React.ReactNode;
   playerCardStyle?: StyleProp<ViewStyle>;
   nicknameTextStyle?: StyleProp<TextStyle>;
+  color?: string;
 }
 
 const PlayerCard: FC<PlayerCardProps> = ({
@@ -67,6 +67,7 @@ const PlayerCard: FC<PlayerCardProps> = ({
   rightElement,
   playerCardStyle,
   nicknameTextStyle,
+  color = colors.black,
 }) => {
   const [imageError, setImageError] = useState<boolean>(false);
 
@@ -82,12 +83,12 @@ const PlayerCard: FC<PlayerCardProps> = ({
             onError={() => setImageError(true)}
           />
         ) : (
-          <AvatarIcon />
+          <AvatarIcon color={color} />
         )}
       </View>
 
       <View style={style.playerInfoContainer}>
-        <Text style={[style.nicknameText, nicknameTextStyle]}>{nickname}</Text>
+        <Text style={[style.nicknameText, { color }, nicknameTextStyle]}>{nickname}</Text>
       </View>
 
       {rightElement && <View style={style.elementContainer}>{rightElement}</View>}

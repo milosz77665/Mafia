@@ -25,7 +25,7 @@ import { IUser } from '@/interfaces/IUser';
 import { gameActions } from '@/redux/reducers/gameReducer';
 import { useSocketErrorHandler } from '@/hooks/useSocketErrorHandler';
 import Loader from '@/components/Loader';
-import PlayerList from '@/components/PlayerList';
+import PlayersList from '@/components/PlayersList';
 import { userActions } from '@/redux/reducers/userReducer';
 import { errorActions } from '@/redux/reducers/errorReducer';
 
@@ -187,7 +187,7 @@ const Lobby = () => {
       <CustomText style={style.lobbyCodeLabel}>Your lobby code:</CustomText>
       <CustomText style={style.lobbyCodeText}>{lobby?.roomId}</CustomText>
       {lobby && currentUser && (
-        <PlayerList lobby={lobby} currentUser={currentUser} isGameStarted={lobby.isGameStarted} />
+        <PlayersList lobby={lobby} currentUser={currentUser} isGameStarted={lobby.isGameStarted} />
       )}
 
       <View style={style.buttonsContainer}>
